@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Zihan Wang — Interaction Design</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f3f3ed;font:13px 'Courier New',monospace;--green:#bfff52}button,a{color:inherit;background:none;border:none;font:inherit;cursor:pointer;text-decoration:none;padding:10px}button:hover,a:hover{color:var(--green)}header,nav,.ctrl{display:flex;align-items:center;justify-content:space-between}header{position:fixed;inset:0 0 auto;z-index:2;padding:0 3.6vw;height:11svh;font-weight:bold}nav{gap:2vw}#pet{color:var(--green);display:flex;align-items:center;gap:14px;padding:0}#pet span{color:white}em{color:var(--green);font-style:normal}small{display:block;color:#aaa;font:12px monospace;letter-spacing:0;margin-top:7px}dialog{background:#101010;color:white;width:100%;max-width:none;height:100dvh;max-height:none;border:none;padding:0 5vw 8vh}dialog nav{position:sticky;top:0;background:#101010ed;padding:15px 0;z-index:2}dialog img{width:100%;display:block;margin:14px auto;cursor:zoom-in}dialog img.zoom{width:210%;cursor:zoom-out}article{overflow:auto}h2{font:bold clamp(46px,9vw,145px)/1 Arial;letter-spacing:-.07em;margin:6vh 0 2vh}dialog p{max-width:660px;font:20px/1.45 Arial;margin-bottom:6vh}#next{font-size:24px;margin-top:30px}
+
+</style>
+<link rel="preload" href="CourierPrime-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="grid.css?v=35">
+<header><button id=pet aria-label="Zyan"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor" shape-rendering="crispEdges">
+ <path d="M11 1h10v1h3v2h3v3h2v4h1v10h1v4h-2v1h-6v2h-3v2h-8v-2H9v-2H3v-1H1v-4h1V11h1V7h2V4h3V2h3Z"/>
+ <path fill="#090909" d="M11 3h10v1h3v2h2v3h2v14h-4V13h-3v-2h-2V8h-2v2h-3v2h-4v1H8v10H4V9h2V6h2V4h3Z"/>
+ <path d="M7 8h2V6h4v1h-3v2H7Zm0 6h18v7h-2v4h-3v2h-8v-2H9v-4H7Z"/>
+ <g fill="#090909">
+ <path id="rim" fill-rule="evenodd" d="M6 13h8v2h2v5h-2v2H7v-2H5v-5h1Zm2 2v1H7v3h1v1h5v-1h1v-3h-1v-1Z"/>
+ <use href="#rim" transform="translate(32 0) scale(-1 1)"/>
+ <path d="M14 16h4v2h-4zm-4 0h2v3h-2zm10 0h2v3h-2zm-7 7h2v1h2v-1h2v1h-1v1h-4v-1h-1Z"/>
+ </g>
+</svg> Zyan</button><nav><button id=works aria-current="page">Works</button><button id=list>Index</button><button id=bio>About Me</button><a href="portfolio.pdf" download>Download PDF</a></nav></header>
+
+
+
+<main>
+
+<section id=grid aria-label="Selected projects">
+<button id=feature aria-label="View selected project"><span id=cover></span><span id=copy></span></button>
+</section></main>
+<dialog id=detail><nav><button id=back>← Gallery</button><button id=closeBtn>Close [Esc]</button></nav><section id=content></section></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="chalk" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".43" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5"/></filter></svg>
+<dialog id="reel" aria-label="Zyan portfolio">
+<div id="enter">
+<span class="roll" aria-hidden="true"><span class="frame" data-no="10A"><i data-id="▷ 10A"></i><span class="still"><img src="art/14.jpg" alt="" style="width:max(555.56cqw,919.54cqh);height:auto;left:50%;top:50%;translate:-12.00% -34.50%"></span></span>
+<span class="frame" data-no="03A"><svg class="ink" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M4 73C56 101 187 91 184 48S36 9 27 46S93 94 150 79C206 63 180 17 104 17"/></svg><i data-id="▷ 03A"></i><span class="still"><img src="art/jawfit.jpg?v=21" alt="" ></span></span>
+<span class="frame" data-no="08A"><i data-id="▷ 08A"></i><span class="still"><img src="art/23.jpg" alt="" style="width:max(384.62cqw,808.08cqh);height:auto;left:50%;top:50%;translate:-56.00% -35.50%"></span></span>
+<span class="frame" data-no="02A"><i data-id="▷ 02A"></i><span class="still"><img src="art/xylo.png" alt="" ></span></span>
+</span>
+<span class="roll" aria-hidden="true"><span class="frame" data-no="07A"><i data-id="▷ 07A"></i><span class="still"><img src="art/18.jpg" alt="" style="width:max(476.19cqw,444.44cqh);height:auto;left:50%;top:50%;translate:-13.50% -53.00%"></span></span>
+<span class="frame" data-no="01A"><i data-id="▷ 01A"></i><span class="still"><img src="art/echo.jpg" alt="" ></span></span>
+<span class="frame" data-no="04A"><svg class="ink" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M14 27L8 51L29 22L9 67L23 56L14 77 M169 23L184 52L168 44L188 77"/></svg><i data-id="▷ 04A"></i><span class="still"><img src="art/studio.jpg" alt="" ></span></span>
+<span class="frame" data-no="15A"><i data-id="▷ 15A"></i><span class="still"><img src="art/13.jpg" alt="" style="width:max(263.16cqw,444.44cqh);height:auto;left:50%;top:50%;translate:-26.00% -39.00%"></span></span>
+</span>
+<span class="roll" aria-hidden="true"><span class="frame" data-no="14A"><i data-id="▷ 14A"></i><span class="still"><img src="art/v3.jpg" alt="" ></span></span>
+<span class="frame" data-no="11A"><svg class="ink" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M7 83L9 14L191 18M180 16L177 91M3 82L198 85"/></svg><i data-id="▷ 11A"></i><span class="still"><img src="art/24.jpg" alt="" style="width:max(322.58cqw,740.74cqh);height:auto;left:50%;top:50%;translate:-39.50% -47.00%"></span></span>
+<span class="frame" data-no="05A"><i data-id="▷ 05A"></i><span class="still"><img src="art/nomadgo.jpg" alt="" ></span></span>
+<span class="frame" data-no="13A"><i data-id="▷ 13A"></i><span class="still"><img src="art/26.jpg" alt="" style="width:max(370.37cqw,533.33cqh);height:auto;left:50%;top:50%;translate:-77.50% -62.00%"></span></span>
+</span>
+<span class="roll" aria-hidden="true"><span class="frame" data-no="16A"><i data-id="▷ 16A"></i><span class="still"><img src="art/v0.jpg" alt="" ></span></span>
+<span class="frame" data-no="06A"><svg class="ink" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M169 37Q107 39 27 66L69 70M28 66L63 48"/></svg><i data-id="▷ 06A"></i><span class="still"><img src="art/holopath.jpg" alt="" ></span></span>
+<span class="frame" data-no="12A"><svg class="ink" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M82 88C-1 63 49 8 130 15S204 91 94 85"/></svg><i data-id="▷ 12A"></i><span class="still"><img src="art/v2.jpg" alt="" ></span></span>
+<span class="frame" data-no="09A"><i data-id="▷ 09A"></i><span class="still"><img src="art/11.jpg" alt="" style="width:max(312.50cqw,430.11cqh);height:auto;left:50%;top:50%;translate:-28.00% -48.00%"></span></span>
+</span>
+</div>
+<div class="burn" aria-hidden="true"></div></dialog>
+<script src=gallery.js?v=35></script></html>
