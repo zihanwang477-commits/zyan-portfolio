@@ -3,18 +3,20 @@ const projects=[
 ['HoloPath','Service / Circular Design',8,12,'An immersive sandbox connects migrant children with school and community support through play.'],
 ['Haptic Echo','Installation / Critical Design',13,18,'Inspired by my grandmother’s Alzheimer’s, a robotic hand traces a familiar palm-writing game. What gets lost when a machine takes over the gesture?'],
 ['Xylo','HMI / Interaction Design',19,24,'An adaptive steering wheel and driving display explore how people can relax while staying aware of what an intelligent vehicle is doing.'],
-['NomadGo + More','Transportation / Future Design',25,28,'A mobile space for living, working and resting on the move, followed by selected product and interaction studies.']]
+['NomadGo','Transportation / Future Design',25,27,'A mobile space for living, working and resting on the move, followed by selected product and interaction studies.'],
+['BMW','Automotive HMI',29,34,'A BMW in-car interaction and display concept.']]
 let active=-1
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const titles=['JawFit','HoloPath','Haptic Echo','Xylo','NomadGo']
-const types=['UX Design','Service Design','HCI','Automotive HMI','Transportation Design']
-const photos=["jawfit.jpg?v=21","holopath.jpg","echo.jpg","xylo.png","nomadgo.jpg"]
+const titles=['JawFit','HoloPath','Haptic Echo','Xylo','NomadGo','BMW']
+const types=['UX Design','Service Design','HCI','Automotive HMI','Transportation Design','Automotive HMI']
+const photos=["jawfit.jpg?v=21","holopath.jpg","echo.jpg","xylo.png","nomadgo.jpg","bmw-cover.png"]
 const blurbs=[
 'A wearable and an app help people track jaw movement and practice exercises at home.',
 'A shared space where migrant children can explore a new community through play.',
 'Inspired by my grandmother’s Alzheimer’s, I built a machine that writes on a palm. Can it convey the warmth of a familiar hand?',
 'A steering wheel that changes shape explores how drivers share control with an intelligent vehicle.',
-'A mobile space for living, working and resting between destinations.'
+'A mobile space for living, working and resting between destinations.',
+'A BMW in-car interaction and display concept.'
 ]
 const track=document.createElement('div')
 track.className='track'
@@ -22,7 +24,7 @@ grid.append(track)
 const tiles=projects.map((project,i)=>{
  const b=document.createElement('button')
  b.className='tile'
- b.innerHTML='<span class="thumb"><img alt="" src="art/'+(i===2?'c':'v')+i+'.jpg"></span><span class="meta"><strong>'+titles[i]+'</strong><span class="num">'+String(i+1).padStart(2,'0')+'</span></span>'
+ b.innerHTML='<span class="thumb"><img alt="" src="art/'+(i===5?'bmw-cover.png':(i===2?'c':'v')+i+'.jpg')+'"></span><span class="meta"><strong>'+titles[i]+'</strong><span class="num">'+String(i+1).padStart(2,'0')+'</span></span>'
  track.append(b)
  b.onpointermove=e=>{if(e.pointerType==='mouse'&&!intro.open)go(i)}
  b.onfocus=()=>{if(b.matches(':focus-visible'))go(i)}
@@ -78,7 +80,7 @@ function go(n){
   track.scrollBy({left:tileBox.left<bounds.left?tileBox.left-bounds.left:tileBox.right-bounds.right,behavior:reduced.matches?'instant':'smooth'})
  }
  tiles.forEach((tile,j)=>tile.classList.toggle('selected',i===j))
- cover.style.setProperty('--focus',['50%','52%','10%','50%','80%'][i]||'50%')
+ cover.style.setProperty('--focus',['50%','52%','10%','50%','80%','50%'][i]||'50%')
  cover.innerHTML='<img src="art/'+photos[i]+'" alt="">'
  copy.innerHTML='<span class="kicker">TYPE　/　'+types[i]+'</span><span class="title">'+titles[i]+'</span><span class="desc">'+blurbs[i]+'</span><span class="more">VIEW PROJECT</span>' 
  feature.setAttribute('aria-label','Open '+titles[i])
@@ -133,7 +135,7 @@ async function enterGallery(){
 }
 intro.oncancel=e=>e.preventDefault()
 setTimeout(enterGallery,reduced.matches?0:2000)
-pet.onclick=()=>{go(0);window.scrollTo(0,0)}
+pet.onclick=()=>{location.reload()}
 feature.onclick=()=>show(active)
 feature.onpointermove=e=>{
  if(reduced.matches||e.pointerType!=='mouse')return
@@ -165,7 +167,9 @@ function show(i){
  go(i)
  const [name,type,start,end,desc]=projects[i]
  panel('<em>'+String(i+1).padStart(2,'0')+' / '+type+'</em><h2>'+name+'</h2><p>'+desc+'</p>'+(i===2?film():'')+
+ (i===5?'<div class="bmw-story"><p>As an HMI Design Intern at BMW Skylab, I was immersed in the challenge of future mobility, exploring HCI through hands-on research, design, and testing. This experience was crucial for me in spearheading UX innovations for next-generation vehicles. And I’m extremely excited to be involved in the design of the new generation of BMW car infotainment system. This is an opportunity that I have been dreaming of for a long time.</p><div class="bmw-photos"><img src="art/bmw-1.jpg" alt="At BMW Group"><img src="art/bmw-2.jpg" alt="BMW team outing"><img src="art/bmw-3.jpg" alt="At the driving simulator"></div></div>':
  Array.from({length:end-start+1},(_,j)=>'<article><img loading=lazy alt="'+name+' — '+(j+1)+'" src="art/'+(start+j)+'.jpg"></article>').join('')+
+ '')+
  '<button id=next>Next → '+projects[(i+1)%projects.length][0]+'</button>')
  const play=content.querySelector('button.poster')
  if(play)play.onclick=()=>{
